@@ -155,4 +155,138 @@ const CONFIG={
  /* captions are used in order and repeat if you have more photos than captions. Edit freely. */
  captions:["twenty-two & shining ✨","moments worth keeping 🥹","here's to the next chapter 🎂","my one and only Chinnu 💙","some memories never fade 🫶","secrets safe with me 🤫"],
  wishes:["May your dreams become bigger than your fears.","May happiness find you even on the most ordinary days.","May you always have a reason to smile.","May life surprise you with beautiful things when you least expect them.","May the coming year become one of your favorite chapters."],
- letter:["Dear Chinnu, 💙","On your special day, I just wanted to take a moment to wish you something more than just a happy birthday, my one and only bestie. 🥹","I hope life gives you countless reasons to smile, Chinnu, moments that make your heart feel light, and people who genuinely appreciate the person you are. ✨","We shared so many secrets, and I will keep them with me only. 🤫💙","May your dreams slowly turn into reality, your difficult days become easier, and your future be filled with beautiful surprises you never expected. 🌙","No matter where life takes you or how much things change, I hope you never lose that little spark that makes you uniquely you, Chinnu. 🦋","You deserve happiness, peace, success, laughter, and memories that you'll look back on with a smile. 🌸","So today, forget the worries for a little while, enjoy your day, make a wish, and let yourself be happy. 🎂🎈","Happy 22nd Birthday, my Chinnu! 💙🎉🥳
+ letter:["Dear Chinnu, 💙","On your special day, I just wanted to take a moment to wish you something more than just a happy birthday, my one and only bestie. 🥹","I hope life gives you countless reasons to smile, Chinnu, moments that make your heart feel light, and people who genuinely appreciate the person you are. ✨","We shared so many secrets, and I will keep them with me only. 🤫💙","May your dreams slowly turn into reality, your difficult days become easier, and your future be filled with beautiful surprises you never expected. 🌙","No matter where life takes you or how much things change, I hope you never lose that little spark that makes you uniquely you, Chinnu. 🦋","You deserve happiness, peace, success, laughter, and memories that you'll look back on with a smile. 🌸","So today, forget the worries for a little while, enjoy your day, make a wish, and let yourself be happy. 🎂🎈","Happy 22nd Birthday, my Chinnu! 💙🎉🥳","<em>With all my love,<br>Your forever bestie 💙</em>"],
+ notes:["May you always find happiness in the little things.","Never underestimate the kindness you bring to others.","You deserve peaceful friendships and beautiful memories.","May every new chapter bring you something worth smiling about.","Keep growing, dreaming, and being yourself."],
+ gift:"Twenty-two looks good on you, Chinnu. Here's one more wish, just for you: may this year be the one where you believe in yourself as much as everyone around you already does. 💙",
+ final:"Another chapter begins. Keep shining. The universe looks a little brighter with you in it."
+};
+const LINKS=CONFIG.photoLinks.map(u=>u.trim()).filter(Boolean);
+if(!CONFIG.photos.length)CONFIG.photos=LINKS.slice(0,3);  // polaroids reuse your first pasted photos
+CONFIG.memories=(LINKS.length?LINKS:['']).map((u,k)=>({src:u,caption:CONFIG.captions[k%CONFIG.captions.length]}));
+/* =================== ART (inline SVG stickers) =================== */
+const fl=g=>`<svg viewBox="0 0 100 100">${[0,72,144,216,288].map(a=>`<ellipse cx="50" cy="26" rx="15" ry="25" transform="rotate(${a} 50 50)" fill="url(#${g})" stroke="${g=='gI'?'#58A6FF':'#fff'}" stroke-width="1.6"/>`).join('')}<circle cx="50" cy="50" r="11" fill="#C9ECFF" stroke="#153C91" stroke-width="2.5"/><circle cx="50" cy="50" r="4" fill="#2563EB"/></svg>`;
+const G={
+fb:fl('gB'),fw:fl('gI'),
+bf:`<svg viewBox="0 0 100 80"><g stroke="#C9ECFF" stroke-width="1.6" stroke-linejoin="round"><path fill="url(#gB)" d="M50 40C42 8 8 0 5 24c-2 17 24 21 45 16z"/><path fill="url(#gB)" d="M50 40C58 8 92 0 95 24c2 17-24 21-45 16z"/><path fill="url(#gD)" d="M50 42C36 50 20 52 24 66c4 11 22 4 26-24zM50 42c14 8 30 10 26 24-4 11-22 4-26-24z"/></g><g fill="#fff" opacity=".85"><ellipse cx="27" cy="22" rx="7" ry="4"/><ellipse cx="73" cy="22" rx="7" ry="4"/><circle cx="30" cy="60" r="3"/><circle cx="70" cy="60" r="3"/></g><path d="M50 28v34M50 30c-4-8-8-12-12-14M50 30c4-8 8-12 12-14" stroke="#061225" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`,
+sp:`<svg viewBox="0 0 100 100"><path d="M50 2C54 36 64 46 98 50 64 54 54 64 50 98 46 64 36 54 2 50 36 46 46 36 50 2z" fill="url(#gI)" stroke="#58A6FF" stroke-width="2"/></svg>`,
+ang:`<svg viewBox="0 0 100 100"><path d="M50 4l11 34h36L68 59l11 35-29-21-29 21 11-35L3 38h36z" fill="url(#gB)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="41" cy="52" r="3" fill="#061225"/><circle cx="59" cy="52" r="3" fill="#061225"/><path d="M45 60q5 5 10 0" stroke="#061225" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="35" cy="59" rx="4" ry="2.5" fill="#C9ECFF"/><ellipse cx="65" cy="59" rx="4" ry="2.5" fill="#C9ECFF"/></svg>`,
+ht:`<svg viewBox="0 0 100 100"><path d="M50 88C10 58 4 32 22 20c14-8 26 0 28 12 2-12 14-20 28-12 18 12 12 38-28 68z" fill="url(#gB)" stroke="#fff" stroke-width="3"/><path d="M26 30c4-5 10-5 14-1" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
+bow:`<svg viewBox="0 0 100 100"><path d="M46 56L30 94l14-8 4 10zM54 56l16 38-14-8-4 10z" fill="url(#gD)" stroke="#C9ECFF" stroke-width="2"/><path d="M50 50C30 18 4 22 6 46c1 20 28 16 44 4zM50 50C70 18 96 22 94 46c-1 20-28 16-44 4z" fill="url(#gB)" stroke="#C9ECFF" stroke-width="2.5"/><rect x="42" y="38" width="16" height="22" rx="6" fill="url(#gD)" stroke="#C9ECFF" stroke-width="2.5"/></svg>`,
+cl:`<svg viewBox="0 0 100 70"><path d="M24 64a18 18 0 010-34 22 22 0 0142-8 20 20 0 0112 42z" fill="url(#gI)" stroke="#58A6FF" stroke-width="2.5"/></svg>`,
+cake:`<svg viewBox="0 0 120 150"><g stroke="#fff" stroke-width="1.5"><rect x="32" y="20" width="8" height="26" rx="2" fill="#58A6FF"/><rect x="56" y="14" width="8" height="32" rx="2" fill="#2563EB"/><rect x="80" y="20" width="8" height="26" rx="2" fill="#58A6FF"/></g><g fill="#FFE9A8"><path class="fm" d="M36 4c5 6 5 11 0 14-5-3-5-8 0-14z"/><path class="fm" d="M60 0c5 6 5 11 0 14-5-3-5-8 0-14z"/><path class="fm" d="M84 4c5 6 5 11 0 14-5-3-5-8 0-14z"/></g><path d="M16 46h88a6 6 0 016 6v22H10V52a6 6 0 016-6z" fill="url(#gI)"/><path d="M10 66q8 12 16 0t16 0 16 0 16 0 16 0 16 0" fill="#fff"/><rect x="8" y="74" width="104" height="32" rx="7" fill="url(#gB)"/><rect x="2" y="106" width="116" height="32" rx="8" fill="url(#gD)"/><path d="M10 90q10 8 20 0t20 0 20 0 20 0 20 0M6 122q10 8 20 0t20 0 20 0 20 0 20 0" stroke="#fff" fill="none" stroke-width="3"/><ellipse cx="60" cy="142" rx="58" ry="6" fill="#D5E0F0"/></svg>`,
+gift:`<svg viewBox="0 0 120 130"><rect x="12" y="58" width="96" height="66" rx="6" fill="url(#gB)" stroke="#C9ECFF" stroke-width="3"/><rect x="52" y="58" width="16" height="66" fill="#fff" opacity=".9"/><g class="lid"><rect x="6" y="36" width="108" height="26" rx="6" fill="url(#gD)" stroke="#C9ECFF" stroke-width="3"/><rect x="52" y="36" width="16" height="26" fill="#fff" opacity=".9"/><path d="M60 36C40 6 14 10 20 28c4 10 26 8 40 8zM60 36C80 6 106 10 100 28c-4 10-26 8-40 8z" fill="url(#gB)" stroke="#fff" stroke-width="3"/><circle cx="60" cy="36" r="8" fill="#C9ECFF" stroke="#153C91" stroke-width="2.5"/></g></svg>`,
+bal:`<svg viewBox="0 0 60 130"><ellipse cx="30" cy="34" rx="24" ry="30" fill="url(#gB)" stroke="#C9ECFF" stroke-width="2.5"/><ellipse cx="21" cy="22" rx="6" ry="10" fill="#fff" opacity=".5" transform="rotate(20 21 22)"/><path d="M26 64l4 7 4-7z" fill="#2563EB"/><path d="M30 71c-6 14 6 24 0 38s4 16 0 20" stroke="#D5E0F0" stroke-width="2" fill="none"/></svg>`
+};
+/* =================== HELPERS =================== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st=(n,l,t,s,r,c='fl',d=0,z=1,x='')=>`<i class="st ${c}" style="left:${l}%;top:${t}%;--s:${s};--r:${r}deg;--d:${d}s;z-index:${z}" ${x}>${G[n]}</i>`;
+const sc=(id,h,on)=>`<section class="sc${on?' on':''}" id="s-${id}">${h}</section>`;
+const ph=(i,f)=>CONFIG.photos[i]?`<img src="${E(CONFIG.photos[i])}" alt="" loading="lazy">`:`<div class="art">${G[f]}</div>`;
+const [FIRST,...REST]=CONFIG.name.split(' ');
+const LAST=REST.join(' ');
+const BD=new Date(CONFIG.birthday),UN=new Date(CONFIG.unlockAt);
+const AGE=UN.getFullYear()-BD.getFullYear();
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','twenty-one','twenty-two','twenty-three','twenty-four','twenty-five'];
+const AGEW=NUMW[AGE]||String(AGE);
+const DATE=BD.toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+const app=$('#app');
+const now=()=>Date.now();  // browser clock; the target below is an absolute instant (12:00 AM IST)
+/* =================== COUNTDOWN GATE =================== */
+const TARGET=UN.getTime();let built=false,cur='',wi=0;
+app.innerHTML=sc('lock',`
+${st('fw',-14,56,.6,-15,'sp',.1,0)}${st('fb',66,60,.55,20,'sp',.2,0)}${st('cl',60,2,.34,0,'fl',.3,0)}
+<div class="tag" style="left:5%;top:4%;rotate:-2deg">SOMETHING IS ARRIVING AT MIDNIGHT</div>
+<h1 class="h1" style="top:9%;font-size:calc(var(--w)*.19)">${DATE.split(' ')[0]}<span style="font-size:.5em;margin-left:.15em">${DATE.split(' ')[1].toUpperCase()}</span></h1>
+<div class="nm" style="top:25%;font-size:calc(var(--w)*.2)">for ${E(FIRST)}</div>
+<div class="tk" style="left:6%;top:42%;--r:-4deg"><b id="cd">00</b><small>DAYS</small></div>
+<div class="tk" style="left:54%;top:39%;--r:3deg"><b id="ch">00</b><small>HOURS</small></div>
+<div class="tk" style="left:12%;top:62%;--r:2deg"><b id="cm">00</b><small>MINUTES</small></div>
+<div class="tk" style="left:52%;top:62%;--r:-3deg"><b id="cs">00</b><small>SECONDS</small></div>
+${st('bf',74,20,.2,16,'ft fl',.4,8)}${st('ang',2,84,.17,-12,'tw',.5,8)}${st('bow',80,85,.17,12,'sw',.6,8)}${st('sp',44,57,.09,0,'tw',.7,8)}
+<span class="hand" style="left:12%;top:86%;rotate:-3deg;font-size:calc(var(--w)*.06)">shhh… no peeking, Chinnu ✦</span>
+<p style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;letter-spacing:.14em;color:var(--sil);margin:0;z-index:9">OPENS 12:00 AM IST · ${DATE.toUpperCase()} ${UN.getFullYear()}</p>`,true);
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const ms=TARGET-now();if(ms<=0){unlock();return}const s=Math.floor(ms/1e3),v={cd:Math.floor(s/86400),ch:Math.floor(s%86400/3600),cm:Math.floor(s%3600/60),cs:s%60};
+ for(const k in v){const e=$('#'+k);if(!e)continue;const t=pad(v[k]);if(e.textContent!==t){e.textContent=t;e.classList.remove('f');void e.offsetWidth;e.classList.add('f')}}}
+let ti=0;  // started in the START block at the very end of the script
+function unlock(){if(built)return;built=true;clearInterval(ti);build();const l=$('#s-lock');l.classList.add('out');setTimeout(()=>{l.remove();go('cover');confetti(70)},900)}
+/* =================== BUILD (only runs after unlock) =================== */
+const NAV=[['cover','❖','Cover'],['wish','✦','Wishes'],['letter','✉','Letter'],['notes','❀','Notes'],['write','✎','Write'],['gift','◈','Gift'],['party','★','Party'],['memories','▣','Memories']];
+function build(){
+ app.insertAdjacentHTML('beforeend',
+ sc('cover',`<b class="ghost">${AGE}</b>${st('fw',42,27,.66,10,'sp',.1,1)}${st('fb',-10,33,.42,-20,'sp',.2,1)}${st('cl',-8,62,.36,0,'fl',.3,0)}
+ <h1 class="h1">Happy</h1><h2 class="h2">Birthday</h2>
+ <div class="pol" style="left:26%;top:34%;width:calc(var(--w)*.54);--r:5deg;z-index:3"><u class="tape" style="left:34%;top:-3%;--r:-4deg"></u><div class="ph">${ph(0,'cake')}</div><p class="cap" id="cw">${E(CONFIG.wishes[0])}</p></div>
+ <div class="pol" style="left:3%;top:46%;width:calc(var(--w)*.3);--r:-9deg;z-index:2"><div class="ph">${ph(1,'bf')}</div><p class="cap">blue hour</p></div>
+ ${st('bf',70,26,.26,18,'ft fl',.5,7)}${st('bf',28,30,.13,-25,'ft fl',.7,7)}${st('ang',4,28,.2,-12,'tw',.6,4)}${st('sp',86,50,.1,0,'tw',.8,4)}${st('bow',67,56,.22,15,'sw',.9,5)}${st('ht',88,3,.1,12,'fl',1,8)}
+ ${st('gift',86,68,.1,10,'sw',1.2,12,'data-go="gift" role="button" aria-label="A little gift"')}
+ <div class="nm">${E(FIRST)}</div><div class="gp">${E(LAST.toUpperCase().split('').join(' '))}</div>
+ <div class="tag" style="left:6%;top:74%;rotate:-2deg">BIRTHDAY EDITION</div><div class="tag" style="left:6%;top:81%;rotate:1deg">${DATE.toUpperCase()} · NO.${AGE}</div>
+ <span class="hand" style="left:56%;top:31%;rotate:7deg">sweet ${AGEW}!</span>
+ <button class="cta" id="open">OPEN THE ISSUE ✦</button>`)+
+ sc('wish',`<div class="banner">THE WISH WALL</div><p class="hand" id="wc" style="left:8%;top:13%;rotate:-2deg"></p><div id="sky"></div>
+ ${st('bf',72,6,.2,15,'ft fl',.3,2)}${st('ang',3,80,.18,-10,'tw',.4,2)}${st('fb',78,76,.34,20,'sp',.2,1)}
+ <div class="sheet star" id="sheet"><button class="x" id="sx" aria-label="Close">✕</button><p id="sm"></p><small id="sd"></small></div>`)+
+ sc('letter',`${st('fb',-18,6,.55,-10,'sp',.1,0)}${st('fw',62,0,.5,14,'sp',.2,0)}${st('bf',70,22,.22,20,'ft fl',.5,8)}${st('ang',4,64,.16,-14,'tw',.6,8)}${st('bow',76,70,.2,16,'sw',.7,8)}${st('ht',44,80,.09,0,'fl',.8,8)}
+ <h2 class="h1" style="top:6%;font-size:calc(var(--w)*.12);line-height:.95;white-space:normal;max-width:70%">You've got mail</h2><span class="hand" style="left:8%;top:27%;rotate:-4deg">psst… it's for you ↓</span>
+ <div class="env" id="env" role="button" tabindex="0" aria-label="Open the letter"><div class="eb"></div><div class="ep">✦</div><div class="ef"></div><div class="fp"></div><div class="sl">${G.ang}</div><div class="lb">For Chinnu 💙</div></div>
+ <button class="cta" id="ol">OPEN LETTER 💌</button>
+ <div class="lc" id="lc"><div class="paper">${CONFIG.letter.map(l=>`<p>${l}</p>`).join('')}<button class="btn2" data-go="cover" style="width:100%;margin-top:8px">RETURN TO THE COVER</button></div>${st('fb',-6,4,.28,-15,'sw',0,2)}${st('bf',78,2,.2,18,'ft',0,2)}${st('bow',80,84,.18,10,'sw',0,2)}</div>`)+
+ sc('notes',CONFIG.notes.map((n,i)=>`<div class="note" role="button" tabindex="0" style="left:${[5,38,4,38,6][i]}%;top:${[5,19,35,52,69][i]}%;width:calc(var(--w)*${[.58,.56,.6,.56,.6][i]});--r:${[-4,3,-2,4,-3][i]}deg">${E(n)}</div>`).join('')+
+ `<div class="pol" style="right:3%;top:2%;width:calc(var(--w)*.28);--r:8deg;z-index:3"><div class="ph">${ph(0,'ang')}</div><p class="cap">✦</p></div><div class="pol" style="left:2%;top:54%;width:calc(var(--w)*.27);--r:-10deg;z-index:1"><div class="ph">${ph(1,'ht')}</div><p class="cap">soft</p></div><div class="pol" style="right:3%;top:73%;width:calc(var(--w)*.27);--r:7deg;z-index:3"><div class="ph">${ph(2,'bf')}</div><p class="cap">xoxo</p></div>
+ ${st('bf',44,2,.2,-12,'ft fl',.3,9)}${st('fb',66,38,.3,0,'sp',.2,1)}${st('fw',-8,12,.3,0,'sp',.2,1)}${st('bf',60,86,.16,20,'ft fl',.4,9)}${st('sp',90,48,.08,0,'tw',.5,9)}
+ <span class="hand" style="left:40%;top:15%;rotate:5deg;z-index:9;font-size:calc(var(--w)*.05)">tap a note ♡</span><span class="hand" style="left:62%;top:66%;rotate:-6deg;z-index:9;font-size:calc(var(--w)*.05)">so true!</span>`)+
+ sc('write',`<h2 class="h1" style="font-size:calc(var(--w)*.1);line-height:.9;white-space:normal;max-width:78%;top:3%">A Wish for the Universe</h2>
+ ${st('bf',74,3,.22,16,'ft fl',.4,9)}${st('fb',-8,80,.3,-10,'sp',.2,9)}${st('ang',82,86,.16,10,'tw',.5,9)}${st('sp',64,17,.08,0,'tw',.5,9)}
+ <div class="book" id="book"><label for="wt">What's one wish you hope this new chapter brings you?</label><textarea id="wt" maxlength="400" placeholder="Write it here…"></textarea>
+ <div class="row"><span id="wn">0 / 400</span></div><div class="msg" id="wm" role="alert"></div><button class="big" id="wsend">Send My Wish Into the Universe ✦</button></div>
+ <div class="fold" id="fold"></div><div class="done" id="done"><p id="dt" style="margin:0 0 14px"></p><button class="btn2" data-go="wish">BACK TO THE WISHES</button></div>`)+
+ sc('gift',`<div class="rays" id="rays"></div><span class="hand" style="left:10%;top:6%;rotate:-4deg;font-size:calc(var(--w)*.09)">psst… found something?</span>
+ ${st('fb',-10,60,.4,0,'sp',.1,1)}${st('fw',64,56,.42,0,'sp',.1,1)}${st('bf',70,16,.2,15,'ft fl',.3,8)}${st('ang',6,24,.18,-12,'tw',.4,8)}${st('bow',74,34,.18,14,'sw',.5,8)}${st('sp',16,50,.09,0,'tw',.6,8)}
+ <div id="gbox" role="button" tabindex="0" aria-label="Open the gift">${G.gift}</div><span class="hand" id="gh" style="left:34%;top:68%;rotate:3deg">tap the box ↑</span>
+ <div class="gm" id="gm">${E(CONFIG.gift)}</div>`)+
+ sc('party',`${st('fb',-12,48,.45,0,'sp',.1,1)}${st('fw',62,56,.5,0,'sp',.2,1)}<div class="fin1">Happy<br>Birthday</div><div class="fin2">${E(FIRST)} 💙</div>
+ ${st('bal',2,30,.15,-8,'fl',.3,3)}${st('bal',83,26,.15,8,'fl',.6,3)}${st('bal',72,48,.12,12,'fl',.9,3)}${st('bal',14,50,.11,-14,'fl',1.1,3)}
+ ${st('cake',26,36,.48,0,'fl',.4,5)}${st('bf',70,34,.2,16,'ft fl',.8,8)}${st('bf',8,42,.16,-18,'ft fl',1,8)}${st('ang',4,12,.14,-10,'tw',.5,8)}${st('ang',86,12,.14,10,'tw',.7,8)}${st('bow',2,70,.2,-12,'sw',1,8)}${st('ht',86,68,.12,10,'fl',1.2,8)}
+ <div class="pol" style="left:4%;top:60%;width:calc(var(--w)*.26);--r:-8deg;z-index:4"><div class="ph">${ph(0,'ht')}</div><p class="cap">${AGE} ✦</p></div><div class="pol" style="right:4%;top:56%;width:calc(var(--w)*.26);--r:7deg;z-index:4"><div class="ph">${ph(1,'sp')}</div><p class="cap">cheers</p></div>
+ <div class="fin3">${E(CONFIG.final)}</div><button class="cta" id="again" style="bottom:4px;left:20%;right:20%;height:40px;font-size:12px">EXPERIENCE IT AGAIN ✦</button>`)+
+ sc('memories',`${st('fb',-14,2,.4,-10,'sp',.1,0)}${st('fw',64,62,.5,12,'sp',.2,0)}
+ <h2 class="h1" style="top:3%;left:6%;font-size:calc(var(--w)*.095);line-height:.95;white-space:normal;max-width:74%">${E(CONFIG.memoriesTitle)}</h2>
+ ${st('bf',76,3,.2,16,'ft fl',.4,9)}${st('ht',84,17,.09,10,'fl',.8,8)}
+ <div class="pol mpol"><u class="tape" style="left:35%;top:-3%;--r:3deg"></u><div class="ph mph">${CONFIG.memories.map((m,i)=>`<div class="ms${i?'':' on'}"><div class="art">${G.ht}</div>${m.src?`<img class="bg" src="${E(m.src)}" alt="" decoding="async"><img class="fg" src="${E(m.src)}" alt="Memory ${i+1}: ${E(m.caption)}" decoding="async">`:''}</div>`).join('')}</div><p class="cap" id="mcap"></p></div>
+ ${st('ang',2,66,.17,-12,'tw',.5,8)}${st('bow',80,68,.2,14,'sw',.6,8)}
+ <div class="mctl"><button id="mprev" aria-label="Previous photo">‹</button><button id="mpp" aria-label="Pause slideshow">❚❚</button><button id="mnext" aria-label="Next photo">›</button></div>
+ <div class="mdots" id="mdots">${CONFIG.memories.map(()=>'<i></i>').join('')}</div>
+ <div class="mend" id="mend"><p>${E(CONFIG.memoriesEnd)}</p><button class="btn2" id="mre">REPLAY MEMORIES</button><button class="btn2" data-go="cover">BACK TO THE COVER</button></div>`)+
+ `<canvas id="fx"></canvas>
+ <div id="pl"><button id="pp" aria-label="Play or pause">▶</button><div class="pt"><b>Happy Birthday</b><small id="tm">tap ▶ for music ✦</small><div class="pb"><i id="pf"></i></div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div><button id="mu" aria-label="Mute">🔊</button></div>
+ <nav id="dk" aria-label="Scenes">${NAV.map(n=>`<button data-go="${n[0]}"><b>${n[1]}</b>${n[2]}</button>`).join('')}</nav>`);
+ $('#pl').classList.add('on');$('#dk').classList.add('on');
+ wire();setInterval(()=>{if(cur==='cover'&&!document.hidden){wi=(wi+1)%CONFIG.wishes.length;$('#cw').textContent=CONFIG.wishes[wi]}},4500);
+ addEventListener('pointerdown',firstTap,{once:true});
+}
+/* =================== NAVIGATION =================== */
+function go(id){if(!built||!$('#s-'+id))return;cur=id;clearTimeout(MEM.t);app.dataset.s=id;$$('.sc').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$$('#dk button').forEach(b=>b.classList.toggle('a',b.dataset.go===id));
+ ({wish:loadWishes,letter:resetLetter,notes:resetNotes,write:resetWrite,gift:resetGift,party:()=>confetti(90),memories:memStart})[id]?.();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+/* =================== MUSIC =================== */
+const aud=$('#aud');aud.src=CONFIG.music;let playedOnce=false;
+function firstTap(){if(!playedOnce)startMusic()}
+function startMusic(){playedOnce=true;aud.play().catch(()=>{const t=$('#tm');if(t)t.textContent='tap ▶ to play'})}
+function syncP(){const p=$('#pl');if(!p)return;p.classList.toggle('pp',!aud.paused);$('#pp').textContent=aud.paused?'▶':'❚❚';$('#mu').textContent=aud.muted?'🔇':'🔊'}
+['play','pause'].forEach(e=>aud.addEventListener(e,syncP));
+aud.addEventListener('error',()=>{const t=$('#tm');if(t)t.textContent='music failed to load'});
+aud.addEventListener('timeupdate',()=>{const f=$('#pf');if(f&&aud.duration){f.style.width=aud.currentTime/aud.duration*100+'%';$('#tm').textContent='now playing ✦'}});
+function wire(){
+ $('#pp').onclick=e=>{e.stopPropagation();aud.paused?startMusic():aud.pause()};
+ $('#mu').onclick=e=>{e.stopPropagation();aud.muted=!aud.muted;syncP()};
+ $('#open').onclick=()=>{startMusic();confetti(50);go('letter')};
+ $('#again').onclick=()=>go('cover');
+ $('#sx').onclick=()=>{$('#sheet').classList.add('star');$$('.ws').forEach(w=>w.classList.remove('lit'))};
+ const env=$('#env');const op=()=>{if(env.classList.contains('open'))return;env.classList.add('open');$('#ol').style.display='none';confetti(25);setTimeout(()=>$('#lc').classList.add('show'),2300)};
+ $('#ol').onclick=op;env.onclick=op;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')op()};
+ $('#s-notes').addEventListener('click',e=>{const n=e.target.closest('.note');if(!n)return;const was=n.classList.contains('top');$$('.note').forEach(x=>x.classList.remove('top'));if(!was)n.classList.add('top');sparkle(e.clientX,e.clientY)});
+ const wt=$('#wt');wt.oninput=()=>{$('#wn').textContent=wt.value.length+' / 400'};
+ $('#wsend').onclick=sendWish;
+ const gb=$('#gbox');const og=()=>{if(gb.classList.contains('open')||gb.classList.contains('shake'))return;$('#gh').style.display='none';gb.classList.add('shake');setTimeout(()=>{gb.classList.remove('shake');gb.classList.add('open');$('#rays').classList.add('on');confetti(80);setTimeout(()=>$('#gm').classList.add('show'),7
